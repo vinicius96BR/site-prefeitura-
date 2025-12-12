@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1920, height=1080, initial-scale=1" />
+  <title>PROAAF — Totem 1920x1080</title>
+  <style>
+    /* Reset básico */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;background:#f6fbff;font-family:Inter, 'Segoe UI', Roboto, Arial, sans-serif;color:#0b2b4a}
+
+    /* Canvas fix para totens em 1920x1080 */
+    .stage{
+      width:1920px;height:1080px;margin:0 auto;overflow:hidden;position:relative;background:linear-gradient(#eaf4ff,#d9eefc);
+      box-shadow:0 8px 30px rgba(7,20,40,0.12);border-radius:6px;
+    }
+
+    /* Cabeçalho */
+    .logo-group{display:flex;justify-content:center;align-items:center;gap:40px}
+    .logo{height:150px;width:auto}
+    header{height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 0;background:transparent}
+    .brand{display:flex;gap:30px;align-items:center}
+    .brand img{height:100px;width:auto}
+    .brand .titles{display:flex;flex-direction:column}
+    .brand .titles h1{font-size:44px;color:#06345b;letter-spacing:1px}
+    .brand .titles p{color:#1b4a7a;font-weight:600}
+
+    /* Área principal com os 3 cards */
+    main{padding:10px 60px 30px}
+    .cards-wrap{display:flex;gap:38px;height:480px;align-items:flex-start;justify-content:center}
+    .card{background:#fff;width:560px;border-radius:14px;overflow:hidden;box-shadow:0 8px 20px rgba(4,32,64,0.08);display:flex;flex-direction:column}
+
+    .card .media{height:260px;background:#dfeffb;display:flex;align-items:center;justify-content:center}
+    .card video, .card img{width:100%;height:100%;object-fit:cover;display:block}
+
+    .card .body{padding:26px;background:#15385f;color:#fff;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+    .card h3{font-size:34px;margin-bottom:10px}
+    .card p{font-size:18px;line-height:1.4;opacity:0.95}
+    .card .actions{display:flex;justify-content:center;margin-top:18px}
+    .btn{background:#9ad0f2;border-radius:10px;padding:12px 32px;border:none;font-weight:700;cursor:pointer;box-shadow:0 6px 12px rgba(8,45,83,0.12)}
+    .btn:active{transform:translateY(1px)}
+
+    /* Galeria */
+    .gallery-area{margin-top:36px;padding:30px 120px;background:transparent}
+    .gallery-title{text-align:center;font-size:36px;color:#0b3a61;margin-bottom:18px;font-weight:700}
+
+    .carousel{height:200px;background:rgba(255,255,255,0.9);border-radius:12px;padding:18px;display:flex;align-items:center;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,0.6)}
+    .carousel-track{display:flex;gap:22px;align-items:center;transform:translateX(0);will-change:transform}
+    .carousel-item{flex:0 0 auto;width:320px;height:180px;border-radius:10px;overflow:hidden;background:#eee;box-shadow:0 6px 14px rgba(5,30,60,0.06)}
+    .carousel-item img{width:100%;height:100%;object-fit:cover}
+
+    /* Lightbox */
+    .lightbox{position:fixed;inset:0;background:rgba(3,10,25,0.75);display:none;align-items:center;justify-content:center;z-index:60}
+    .lightbox img{max-width:90vw;max-height:90vh;border-radius:8px;box-shadow:0 18px 60px rgba(0,0,0,0.6)}
+
+    /* Rodapé simples */
+    footer{position:absolute;left:0;right:0;bottom:0;height:70px;background:#0b3a61;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600}
+
+    /* Modal de Saiba Mais */
+    .modal{position:fixed;inset:0;background:rgba(3,10,25,0.6);display:none;align-items:center;justify-content:center;z-index:70}
+    .modal .card-modal{width:1000px;max-width:95%;background:#fff;border-radius:10px;padding:28px;box-shadow:0 24px 80px rgba(6,24,48,0.45)}
+    .modal .card-modal h2{color:#073254;margin-bottom:18px}
+    .modal .card-modal p{color:#0b3a61;line-height:1.6}
+    .modal .close{position:absolute;top:24px;right:36px;background:#fff;border-radius:50%;padding:8px 12px;cursor:pointer;font-weight:700}
+
+    /* Pequinhos responsivos para visualização em monitores menores */
+    @media (max-width:1600px){.stage{transform:scale(0.8);transform-origin:top center}}
+  </style>
+</head>
+<body>
+  <div class="stage" role="application" aria-label="Totem PROAAF 1920 por 1080">
+
+    <header>
+      <div class="logo-group">
+        <img src="assets/logo-prefeitura.png" alt="Logo Prefeitura" class="logo" />
+        <img src="assets/logo-secretaria.png" alt="Logo Secretaria" class="logo" />
+      </div>
+    </header>
+
+    <main>
+      <div class="cards-wrap">
+
+        <article class="card" id="card-1">
+          <div class="media">
+            <video muted autoplay loop playsinline src="assets/video-proaaf.mp4"></video>
+          </div>
+          <div class="body">
+            <div>
+              <h3>Conheça o PROAAF</h3>
+              <p>Um programa voltado ao desenvolvimento integral e ao fortalecimento da aprendizagem.</p>
+            </div>
+            <div class="actions"><button class="btn" data-modal="modal-1">SAIBA MAIS</button></div>
+          </div>
+        </article>
+
+        <article class="card" id="card-2">
+          <div class="media">
+            <video muted autoplay loop playsinline src="assets/video-atividades.mp4"></video>
+          </div>
+          <div class="body">
+            <div>
+              <h3>Atividades Ofertadas</h3>
+              <p>Reforço, esporte, cultura e inclusão para todos os estudantes.</p>
+            </div>
+            <div class="actions"><button class="btn" data-modal="modal-2">SAIBA MAIS</button></div>
+          </div>
+        </article>
+
+        <article class="card" id="card-3">
+          <div class="media">
+            <video muted autoplay loop playsinline src="assets/video-inclusao.mp4"></video>
+          </div>
+          <div class="body">
+            <div>
+              <h3>Inclusão e Desenvolvimento</h3>
+              <p>Compromisso com equidade, acolhimento e apoio aos estudantes.</p>
+            </div>
+            <div class="actions"><button class="btn" data-modal="modal-3">SAIBA MAIS</button></div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Galeria -->
+      <section class="gallery-area" aria-label="Galeria">
+        <h2 class="gallery-title">Galeria da Secretaria Municipal de Educação</h2>
+        <div class="carousel" id="carousel">
+          <div class="carousel-track" id="track">
+            <div class="carousel-item"><img src="assets/gallery-1.jpg" alt="Galeria 1"></div>
+            <div class="carousel-item"><img src="assets/gallery-2.jpg" alt="Galeria 2"></div>
+            <div class="carousel-item"><img src="assets/gallery-3.jpg" alt="Galeria 3"></div>
+            <div class="carousel-item"><img src="assets/gallery-4.jpg" alt="Galeria 4"></div>
+            <div class="carousel-item"><img src="assets/gallery-5.jpg" alt="Galeria 5"></div>
+            <div class="carousel-item"><img src="assets/gallery-6.jpg" alt="Galeria 6"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      Prefeitura Municipal de Anapu — Secretaria de Educação • Organizar para crescer.
+    </footer>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-hidden="true">
+      <img src="" alt="Imagem ampliada" id="lightbox-img">
+    </div>
+
+    <!-- Modais Saiba Mais -->
+    <div class="modal" id="modal-1">
+      <div class="card-modal">
+        <h2>Conheça o PROAAF</h2>
+        <p><strong>Missão:</strong> Promover o desenvolvimento integral de crianças e adolescentes da rede pública de Anapu por meio de atividades de Recomposição Orientada de Alunos e Atletas em Formação - PROAAF, assegurando inclusão, equidade, fortalecimento das aprendizagens essenciais e estímulo aos talentos, contribuindo para a formação acadêmica, social, cultural e cidadã.</p>
+        <p style="margin-top:12px"><strong>Visão:</strong> Ser referência regional na promoção da aprendizagem, do esporte e da cultura, capaz de revelar talentos e assegurar oportunidades equitativas para todos os estudantes, incluindo aqueles com necessidades específicas como crianças e adolescentes com TEA.</p>
+        <div style="margin-top:18px;text-align:right"><button class="btn close-modal">FECHAR</button></div>
+      </div>
+      <button class="close" aria-label="Fechar">×</button>
+    </div>
+
+    <div class="modal" id="modal-2">
+      <div class="card-modal">
+        <h2>Atividades Ofertadas</h2>
+        <p>Reforço escolar em Língua Portuguesa e Matemática; atividades esportivas (futebol, atletismo, voleibol); oficinas culturais (música, teatro, dança, artes visuais); atendimento e inclusão para estudantes com TEA; atividades socioeducativas; formação cidadã.</p>
+        <div style="margin-top:18px;text-align:right"><button class="btn close-modal">FECHAR</button></div>
+      </div>
+      <button class="close" aria-label="Fechar">×</button>
+    </div>
+
+    <div class="modal" id="modal-3">
+      <div class="card-modal">
+        <h2>Inclusão e Desenvolvimento</h2>
+        <p>Políticas e práticas de acolhimento, adaptações pedagógicas, formação de professores para trabalhar com diversidade e integração entre escola, família e comunidade.</p>
+        <div style="margin-top:18px;text-align:right"><button class="btn close-modal">FECHAR</button></div>
+      </div>
+      <button class="close" aria-label="Fechar">×</button>
+    </div>
+
+  </div>
+
+  <script>
+    /* Controle de modais */
+    document.querySelectorAll('.btn[data-modal]').forEach(btn=>{
+      btn.addEventListener('click',e=>{
+        const id = btn.getAttribute('data-modal');
+        document.getElementById(id).style.display = 'flex';
+      });
+    });
+
+    document.querySelectorAll('.close, .close-modal').forEach(el=>{
+      el.addEventListener('click',e=>{
+        // fechar todos os modais abertos
+        document.querySelectorAll('.modal').forEach(m=>m.style.display='none');
+        document.getElementById('lightbox').style.display='none';
+      });
+    });
+
+    // Lightbox da galeria
+    document.querySelectorAll('.carousel-item img').forEach(img=>{
+      img.style.cursor='pointer';
+      img.addEventListener('click',e=>{
+        const LB = document.getElementById('lightbox');
+        const LBIMG = document.getElementById('lightbox-img');
+        LBIMG.src = e.currentTarget.src;
+        LB.style.display = 'flex';
+      });
+    });
+
+    // Fecha lightbox ao clicar fora
+    document.getElementById('lightbox').addEventListener('click',e=>{
+      if(e.target.id === 'lightbox') document.getElementById('lightbox').style.display='none';
+    });
+
+    /* Auto-scroll simples para o carrossel */
+    (function(){
+      const track = document.getElementById('track');
+      let pos = 0; const speed = 0.6; // px por frame
+      // duplicar conteúdo para scroll infinito
+      track.innerHTML += track.innerHTML;
+      function frame(){
+        pos -= speed;
+        if(Math.abs(pos) >= track.scrollWidth/2) pos = 0;
+        track.style.transform = `translateX(${pos}px)`;
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    })();
+
+    /* Melhorias opcionais: ativar pausa ao hover (não geralmente usado em totem) */
+  </script>
+</body>
+</html>
